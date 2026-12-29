@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Parth Pawar</title>
-<meta name="claude:search" content="Interactive portfolio website of Parth Pawar, an AI engineer and computer engineering student. Opens with a portrait photo. Visitors draw on a moving sound wave, switch between four soft colour palettes, compare speech errors, break AI providers to see a fallback work, and try live colour tracking. A moving row of logo cards lists skills. Also has an internship and contact links. Also called a resume site or developer portfolio.">
+<meta name="claude:search" content="Interactive portfolio website of Parth Pawar, an AI engineer and computer engineering student. Opens with a portrait photo. Visitors draw on a moving sound wave, switch between four soft colour palettes, compare speech errors, break AI providers to see a fallback work, and try live colour tracking. A moving row of logo cards lists skills. Also has an internship, certifications and contact links. Also called a resume site or developer portfolio.">
 <meta name="description" content="Parth Pawar builds, trains and ships AI models. Interactive projects in speech generation, career analytics and computer vision.">
 <link rel="canonical" href="https://parthpawar-ai.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://parthpawar-ai.vercel.app/">
@@ -150,7 +150,9 @@ input[type=range]{flex:1;height:44px;accent-color:var(--c);margin:0}
 </div></section>
 
 <style>
-.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
+.cv{display:grid;gap:0 clamp(32px,5vw,72px)}@media(min-width:860px){.cv{grid-template-columns:1.55fr 1fr}}
+.job a{color:var(--text);font-weight:600;text-underline-offset:4px}.job .what{color:var(--text);font-size:18px;margin:14px 0 22px}.job ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 28px}
+.job li{color:var(--soft);font-size:16px}.job li b{display:block;color:var(--c);font:700 20px/1.3 Gabarito,sans-serif}.job h3+p+p{margin-top:12px}.job h3{margin-bottom:4px}
 .lead h2{margin-bottom:28px}
 .job{padding:20px 0;border-top:2px solid var(--line)}.job p{color:var(--soft)}
 #skills{padding-top:0}
@@ -163,10 +165,20 @@ input[type=range]{flex:1;height:44px;accent-color:var(--c);margin:0}
 .reel img,.reel svg{width:40px;height:40px;display:block}.reel svg{fill:none;stroke:#24505e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #used{margin:22px 0 0;max-width:none;font:700 24px/1.3 Gabarito,sans-serif;min-height:2.6em}
 </style>
-<section class="band" id="experience"><div class="in lead"><h2>Experience and education</h2><div class="trio">
-<div class="job"><h3>Software Developer Intern, ZGX Media</h3><p>Jul to Sep 2026</p></div>
+<section class="band" id="experience"><div class="in lead"><h2>Experience and education</h2><div class="cv">
+<div class="job"><h3>Software Developer Intern, ZGX Media</h3><p>Jul to Sep 2026, Pune</p>
+<p class="what">I worked on PeopleHub, an HR management suite built with React, Tailwind CSS, Node.js, Express.js and MongoDB.</p>
+<ul>
+<li><b>Backend move</b>Migrated the app from Supabase to a self-hosted Express and MongoDB REST API.</li>
+<li><b>Secure login</b>Bcrypt-hashed passwords and JWT sessions, with CSRF protection and rate limiting.</li>
+<li><b>Access control</b>35+ role-based permissions, enforced on the server and not only in the UI.</li>
+<li><b>HR modules</b>Worked on attendance, leave, payroll and hiring. Added an audit log, file uploads and Excel export.</li></ul></div>
+<div>
 <div class="job"><h3>B.Tech in Computer Engineering</h3><p>MIT Academy of Engineering, Pune, 2023 to 2027</p></div>
-<div class="job"><h3>Languages</h3><p>English, Hindi and Marathi</p></div></div></div></section>
+<div class="job"><h3>Certifications</h3>
+<p><a href="https://skills.yourlearning.ibm.com/certificate/URL-ED303183AB04">AI Agent Security &amp; Prompt Injection with IBM Bob</a><br>IBM SkillsBuild, Dec 2026</p>
+<p><a href="https://goproov.com/verify/b3eabff5f2a98c3c78361857f68b871ddd603ef8be7c9b26069c21cfb61d2b02">AI Agent Security &amp; Prompt Injection with IBM</a><br>ProoV, Dec 2026</p></div>
+<div class="job"><h3>Languages</h3><p>English, Hindi and Marathi</p></div></div></div></div></section>
 <section class="band" id="skills"><div class="in"><h2>Skills</h2><p style="margin-top:14px">Pick a skill to see where I used it.</p>
 <div class="reel" id="reel"><div id="chips"></div></div><p id="used" aria-live="polite"></p></div></section>
 </main>
@@ -274,14 +286,14 @@ $('cam').addEventListener('pointermove',e=>{const p=at(e,$('cam'));hold=[p[0]*24
 $('cam').addEventListener('pointerleave',()=>hold=null);
 
 // Skills
-const VC='Voice Cloner',SE='SenSei',AC='Air Canvas';
-const K={PyTorch:[VC],'Hugging Face':[SE],'Generative AI':[VC,SE],NLP:[SE],XGBoost:[SE],OpenCV:[AC],'Computer vision':[AC],'ONNX Runtime':[VC],Python:[VC,AC],TypeScript:[SE],'Next.js':[SE],'REST APIs':[SE],SQL:[SE],PostgreSQL:[SE],Git:[VC,SE,AC]},kk=Object.keys(K);
+const VC='Voice Cloner',SE='SenSei',AC='Air Canvas',PH='PeopleHub at ZGX Media';
+const K={Python:[VC,AC],PyTorch:[VC],'Hugging Face':[SE],'Generative AI':[VC,SE],NLP:[SE],XGBoost:[SE],OpenCV:[AC],'Computer vision':[AC],NumPy:[AC],pandas:[],'ONNX Runtime':[VC],JavaScript:[],TypeScript:[SE],React:[PH],'Next.js':[SE],'Tailwind CSS':[PH],'Node.js':[PH],'Express.js':[PH],MongoDB:[PH],SQL:[SE],PostgreSQL:[SE],Supabase:[SE,PH],'REST APIs':[SE,PH],'Power BI':[],Tableau:[],Excel:[],Git:[VC,SE,AC]},kk=Object.keys(K);
 // Logo files from Devicon and Simple Icons; plain drawings for skills that have no logo
-const F={PyTorch:'pytorch','Hugging Face':'huggingface',OpenCV:'opencv','ONNX Runtime':'onnx',Python:'python',TypeScript:'typescript','Next.js':'nextjs',PostgreSQL:'postgresql',Git:'git'};
-const Z={'Generative AI':'M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.5 18.500h5',NLP:'M3 4h18v12H11l-5 4v-4H3zM7 8.500h10M7 12h6',XGBoost:'M9 3h6v4H9zM2 17h6v4H2zM16 17h6v4h-6zM12 7v5M5 17v-5h14v5','Computer vision':'M2 12c5-8 15-8 20 0-5 8-15 8-20 0zM12 9a3 3 0 100 6 3 3 0 000-6','REST APIs':'M3 8h16l-4-4M21 16H5l4 4',SQL:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0'};
+const F={PyTorch:'pytorch','Hugging Face':'huggingface',OpenCV:'opencv','ONNX Runtime':'onnx',Python:'python',TypeScript:'typescript','Next.js':'nextjs',PostgreSQL:'postgresql',Git:'git',React:'react','Node.js':'nodejs','Express.js':'express',MongoDB:'mongodb',Supabase:'supabase',NumPy:'numpy',pandas:'pandas',JavaScript:'javascript','Tailwind CSS':'tailwindcss'};
+const Z={'Power BI':'M4 21v-7h4v7zM10 21V9h4v12zM16 21V3h4v18z',Tableau:'M3 3v18h18M7 15l4-5 4 3 5-7',Excel:'M3 4h18v16H3zM3 9h18M3 14.500h18M9 4v16','Generative AI':'M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.5 18.500h5',NLP:'M3 4h18v12H11l-5 4v-4H3zM7 8.500h10M7 12h6',XGBoost:'M9 3h6v4H9zM2 17h6v4H2zM16 17h6v4h-6zM12 7v5M5 17v-5h14v5','Computer vision':'M2 12c5-8 15-8 20 0-5 8-15 8-20 0zM12 9a3 3 0 100 6 3 3 0 000-6','REST APIs':'M3 8h16l-4-4M21 16H5l4 4',SQL:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0'};
 const card=(k,i,copy)=>`<button data-i="${i}" ${copy?'aria-hidden="true" tabindex="-1"':`id="chips-${i}"`}><i>${F[k]?`<img src="icons/${F[k]}.svg" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${Z[k]}"/></svg>`}</i>${k}</button>`;
 $('chips').innerHTML=[0,1].map(c=>kk.map((k,i)=>card(k,i,c)).join('')).join('');
-const useOf=i=>{const u=K[kk[i]];[...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('used').textContent=`${kk[i]}: used in ${u.length>1?u.slice(0,-1).join(', ')+' and '+u.at(-1):u[0]}`};
+const useOf=i=>{const u=K[kk[i]];[...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('used').textContent=!u.length?`${kk[i]}: part of my wider toolkit`:`${kk[i]}: used in ${u.length>1?u.slice(0,-1).join(', ')+' and '+u.at(-1):u[0]}`};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)useOf(+b.dataset.i)};useOf(0);
 // The row drifts, waits while someone uses it, and wraps halfway because the list is doubled
 const reel=$('reel');let rx=0,rest=0;const wait=()=>rest=performance.now()+2500;
